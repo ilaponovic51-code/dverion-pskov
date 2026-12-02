@@ -111,3 +111,29 @@ address strong{color:var(--orange)}
 .history-copy p{color:var(--muted)}
 .history-copy h3{margin-top:1.25rem;margin-bottom:.5rem}
 @media(max-width:620px){.history-panel{grid-template-columns:1fr}}
+
+/* The spotlight sits behind the page and the hero copy. */
+body{isolation:isolate}
+.top,main,.footer{position:relative;z-index:1}
+.page-effects{position:fixed;inset:0;pointer-events:none}
+.cursor-halo{z-index:0;visibility:hidden}
+.cursor-light .cursor-halo{
+  visibility:visible;
+  background:radial-gradient(ellipse 340px 285px at var(--light-x) var(--light-y),
+    #fa8d4457 0%,#e880382d 34%,#77381922 66%,transparent 100%);
+}
+.cursor-light .hero::after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 290px 250px at var(--hero-light-x) var(--hero-light-y),
+    #ffad6652 0%,#ff8f3831 39%,#120b0750 77%,transparent 100%);
+}
+.scroll-blur{z-index:8;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  @supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)){
+    .page-scrolling .scroll-blur{
+      visibility:visible;
+      -webkit-backdrop-filter:blur(2px);
+      backdrop-filter:blur(2px);
+    }
+  }
+}
