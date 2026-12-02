@@ -85,11 +85,6 @@ address strong{color:var(--orange)}
 .shop-reasons{padding-bottom:clamp(3.2rem,6vw,6rem)}
 .shop-reasons h2{margin-bottom:1.8rem}
 .detail .text-link{display:inline-block;margin-top:1rem}
-.photo-credits{color:var(--muted);padding-bottom:1.5rem;font-size:.9rem}
-.photo-credits summary{cursor:pointer;width:fit-content}
-.photo-credits p{margin-top:.65rem}
-.photo-credits ul{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;list-style:none;padding:0;margin:.5rem 0 0}
-.photo-credits a{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:620px){
   .hero-photos{left:0}
   .hero::before{background:linear-gradient(90deg,#10100ff2 0%,#10100fc5 41%,#10100f66 83%),linear-gradient(0deg,#10100fb0,transparent 35%)}
