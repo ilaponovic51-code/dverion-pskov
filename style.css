@@ -41,6 +41,8 @@ nav a[aria-current],nav a:hover{color:var(--white);border-color:var(--orange)}
 .card-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .category{padding:1.15rem 1.15rem 1.5rem;border:1px solid var(--line);background:var(--section)}
 .category p{color:var(--muted);margin-top:.65rem}
+.catalog-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em;text-decoration-color:var(--orange)}
+.catalog-link:hover{color:var(--orange)}
 .material{position:relative;height:132px;overflow:hidden;margin-bottom:1.25rem;background:radial-gradient(ellipse at 50% 100%,#8b3d1f,#33241b 60%,#201b18);display:grid;place-items:center}
 .material i{position:relative;display:block;height:104px;width:57px;border:2px solid #c48a67;background:linear-gradient(100deg,#30251f,#594031);box-shadow:6px 8px 0 #140e0b55}
 .material i::after{content:"";position:absolute;right:6px;top:49%;width:10px;height:2px;background:#ffb78a}
@@ -114,22 +116,10 @@ address strong{color:var(--orange)}
 
 body{isolation:isolate}
 .top,main,.footer{position:relative;z-index:1}
-.page-effects{position:fixed;inset:0;pointer-events:none}
 h1,h2,h3{text-shadow:0 1px 0 #0009,0 2px 1px #0009,0 4px 6px #0008}
 h1{text-shadow:0 1px 0 #71645c,0 2px 0 #372b25,0 3px 0 #16110e,0 7px 13px #0009}
 h1 em,.history-panel h2 em{text-shadow:0 1px 0 #a5481b,0 2px 0 #54270f,0 4px 8px #0009}
 .hero h1{width:fit-content}
-.scroll-blur{z-index:8;visibility:hidden}
-@media(prefers-reduced-motion:no-preference){
-  @supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)){
-    .page-scrolling .scroll-blur{
-      visibility:visible;
-      -webkit-backdrop-filter:blur(2px);
-      backdrop-filter:blur(2px);
-    }
-  }
-}
-
 /* Keep the navigation steady while the next page comes into view. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
