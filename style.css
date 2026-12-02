@@ -78,12 +78,12 @@ address strong{color:var(--orange)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 
 .hero-photos{position:absolute;inset:0 0 0 28%;z-index:-2;overflow:hidden}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%;opacity:0;transition:opacity 1.2s ease-in-out}
-.hero-photo:nth-child(2){object-position:50% 41%}
-.hero-photo:nth-child(4){object-position:50% 54%}
-.hero-photo:nth-child(5){object-position:50% 55%}
-.hero-photo.is-previous{opacity:1;z-index:1;transition:none}
-.hero-photo.is-active{opacity:1;z-index:2}
+:is(.hero-photo,.dent-photo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%;opacity:0;transition:opacity 1.2s ease-in-out}
+:is(.hero-photo,.dent-photo):nth-child(2){object-position:50% 41%}
+:is(.hero-photo,.dent-photo):nth-child(4){object-position:50% 54%}
+:is(.hero-photo,.dent-photo):nth-child(5){object-position:50% 55%}
+:is(.hero-photo,.dent-photo).is-previous{opacity:1;z-index:1;transition:none}
+:is(.hero-photo,.dent-photo).is-active{opacity:1;z-index:2}
 .hero::before{background:linear-gradient(90deg,#10100f 0%,#10100f 28%,#10100fe0 40%,#10100f57 68%,#10100f26 100%),linear-gradient(0deg,#10100fa6,transparent 28%)}
 .hero-controls{position:absolute;right:max(18px,calc((100% - var(--width))/2));bottom:1.05rem;display:flex;align-items:center;gap:.5rem}
 .hero-controls .image-note{position:static;font-size:.8rem}
@@ -100,9 +100,9 @@ address strong{color:var(--orange)}
 @media(max-width:620px){
   .hero-photos{left:0}
   .hero::before{background:linear-gradient(90deg,#10100ff2 0%,#10100fc5 41%,#10100f66 83%),linear-gradient(0deg,#10100fb0,transparent 35%)}
-  .hero-photo{object-position:58% 48%}
+  :is(.hero-photo,.dent-photo){object-position:58% 48%}
 }
-@media(prefers-reduced-motion:reduce){.hero-photo{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(.hero-photo,.dent-photo){transition:none}}
 
 .shop-history{padding-bottom:clamp(3.2rem,6vw,6rem);scroll-margin-top:1.5rem}
 .history-panel{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(1.6rem,5vw,4rem);padding:clamp(1.5rem,4vw,3.5rem);border:1px solid #503829;background:linear-gradient(130deg,#281a13,#191715 72%)}
@@ -112,21 +112,32 @@ address strong{color:var(--orange)}
 .history-copy h3{margin-top:1.25rem;margin-bottom:.5rem}
 @media(max-width:620px){.history-panel{grid-template-columns:1fr}}
 
-/* The spotlight sits behind the page and the hero copy. */
+/* The recess sits under page content, with a local warp over the hero photo. */
 body{isolation:isolate}
 .top,main,.footer{position:relative;z-index:1}
 .page-effects{position:fixed;inset:0;pointer-events:none}
-.cursor-halo{z-index:0;visibility:hidden}
-.cursor-light .cursor-halo{
+.background-dent{
+  z-index:0;visibility:hidden;
+  background:radial-gradient(ellipse 125px 95px at var(--dent-x) var(--dent-y),
+    #0007 0%,#0004 44%,#0002 72%,transparent 100%);
+}
+.dent-active .background-dent{visibility:visible}
+.dent-photos{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden}
+.dent-over-photo .dent-photos{
   visibility:visible;
-  background:radial-gradient(ellipse 85px 70px at var(--light-x) var(--light-y),
-    #ffffff24 0%,#ffffff12 38%,#00000012 75%,transparent 100%);
+  mask-image:radial-gradient(ellipse 123px 96px at var(--photo-dent-x) var(--photo-dent-y),
+    #000 12%,#000d 48%,#0006 73%,transparent 100%);
 }
-.cursor-light .hero::after{
+.dent-photo{scale:.86;transform-origin:var(--photo-dent-x) var(--photo-dent-y)}
+.dent-over-photo .hero::after{
   content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 75px 60px at var(--hero-light-x) var(--hero-light-y),
-    #ffffff21 0%,#ffffff10 38%,#00000015 76%,transparent 100%);
+  background:radial-gradient(ellipse 123px 96px at var(--hero-dent-x) var(--hero-dent-y),
+    #0004 8%,#0003 42%,#0001 73%,transparent 100%);
 }
+h1,h2,h3{text-shadow:0 1px 0 #0009,0 2px 1px #0009,0 4px 6px #0008}
+h1{text-shadow:0 1px 0 #71645c,0 2px 0 #372b25,0 3px 0 #16110e,0 7px 13px #0009}
+h1 em,.history-panel h2 em{text-shadow:0 1px 0 #a5481b,0 2px 0 #54270f,0 4px 8px #0009}
+.hero h1{width:fit-content}
 .scroll-blur{z-index:8;visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
   @supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)){
