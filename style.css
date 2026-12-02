@@ -103,3 +103,11 @@ address strong{color:var(--orange)}
   .hero-photo{object-position:58% 48%}
 }
 @media(prefers-reduced-motion:reduce){.hero-photo{transition:none}}
+
+.shop-history{padding-bottom:clamp(3.2rem,6vw,6rem);scroll-margin-top:1.5rem}
+.history-panel{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(1.6rem,5vw,4rem);padding:clamp(1.5rem,4vw,3.5rem);border:1px solid #503829;background:linear-gradient(130deg,#281a13,#191715 72%)}
+.history-panel h2{font-size:clamp(2rem,4.3vw,4rem)}
+.history-panel h2 em{display:block;color:var(--orange);font-style:normal}
+.history-copy p{color:var(--muted)}
+.history-copy h3{margin-top:1.25rem;margin-bottom:.5rem}
+@media(max-width:620px){.history-panel{grid-template-columns:1fr}}
