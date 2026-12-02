@@ -1,7 +1,7 @@
 const slides = Array.from(document.querySelectorAll('.hero-photo'));
 const button = document.querySelector('.hero-toggle');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const interval = 10_000;
+const interval = 5_000;
 let current = 0;
 let previous;
 let timer;
