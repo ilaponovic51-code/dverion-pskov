@@ -13,13 +13,13 @@
   function jumpToTop() {
     heading.focus({preventScroll: true});
     window.scrollTo({top: 0, behavior: 'instant'});
-    if (window.location.hash) {
-      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-    }
   }
 
   button.addEventListener('click', async () => {
     if (returning) return;
+
+    // Stop any smooth motion already in progress before starting the return.
+    window.scrollTo({top: window.scrollY, behavior: 'instant'});
 
     if (reducedMotion.matches || typeof veil.animate !== 'function') {
       jumpToTop();
