@@ -119,13 +119,13 @@ body{isolation:isolate}
 .cursor-halo{z-index:0;visibility:hidden}
 .cursor-light .cursor-halo{
   visibility:visible;
-  background:radial-gradient(ellipse 340px 285px at var(--light-x) var(--light-y),
-    #fa8d4457 0%,#e880382d 34%,#77381922 66%,transparent 100%);
+  background:radial-gradient(ellipse 85px 70px at var(--light-x) var(--light-y),
+    #ffffff24 0%,#ffffff12 38%,#00000012 75%,transparent 100%);
 }
 .cursor-light .hero::after{
   content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 290px 250px at var(--hero-light-x) var(--hero-light-y),
-    #ffad6652 0%,#ff8f3831 39%,#120b0750 77%,transparent 100%);
+  background:radial-gradient(ellipse 75px 60px at var(--hero-light-x) var(--hero-light-y),
+    #ffffff21 0%,#ffffff10 38%,#00000015 76%,transparent 100%);
 }
 .scroll-blur{z-index:8;visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
