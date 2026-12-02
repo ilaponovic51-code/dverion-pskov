@@ -129,3 +129,40 @@ h1 em,.history-panel h2 em{text-shadow:0 1px 0 #a5481b,0 2px 0 #54270f,0 4px 8px
     }
   }
 }
+
+/* Keep the navigation steady while the next page comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .top { view-transition-name: door-header; }
+
+  ::view-transition-old(root) {
+    animation: page-leave 160ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-arrive 300ms cubic-bezier(.2,.65,.3,1) both;
+  }
+
+  ::view-transition-group(door-header) { animation: none; }
+  ::view-transition-old(door-header) { animation: none; opacity: 0; }
+  ::view-transition-new(door-header) { animation: none; opacity: 1; }
+
+  .partner-grid {
+    animation: partner-arrive 300ms cubic-bezier(.2,.65,.3,1) both;
+  }
+}
+
+@keyframes page-leave {
+  to { opacity: 0; }
+}
+
+@keyframes page-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes partner-arrive {
+  from { opacity: .65; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
