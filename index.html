@@ -6,19 +6,30 @@
   <meta name="description" content="Входные и межкомнатные двери в Пскове. ДВЕРИON, улица Леона Поземского, 92, павильон 4.">
   <meta name="theme-color" content="#11100f">
   <title>ДВЕРИON — магазин дверей в Пскове</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="slideshow.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a><header class="top"><div class="shell bar"><a href="./" aria-label="ДВЕРИON, главная"><span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>ДВЕРИ<b>ON</b></span></a><nav aria-label="Основная навигация"><a href="./" aria-current="page">Главная</a><a href="suppliers.html" >Поставщики</a><a href="#visit">Адрес</a></nav><a class="top-phone" href="tel:+79532330033">+7 (953) 233-00-33</a></div></header>
 <main id="main">
   <section class="hero" aria-labelledby="headline">
+    <div class="hero-photos" aria-hidden="true">
+      <img class="hero-photo is-active" src="door-photo-1.webp" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-photo" src="door-photo-2.webp" alt="" fetchpriority="low" decoding="async">
+      <img class="hero-photo" src="door-photo-3.webp" alt="" fetchpriority="low" decoding="async">
+      <img class="hero-photo" src="door-photo-4.webp" alt="" fetchpriority="low" decoding="async">
+      <img class="hero-photo" src="door-photo-5.webp" alt="" fetchpriority="low" decoding="async">
+    </div>
     <div class="shell hero-inner">
       <p class="eyebrow">Магазин дверей в Пскове</p>
       <h1 id="headline">Двери<br>для вашего <em>дома</em></h1>
       <p class="hero-description">Входные и межкомнатные двери. В магазине можно сравнить отделку, подобрать цвет и уточнить комплектацию.</p>
       <div class="actions"><a class="button primary" href="#visit">Как нас найти</a><a class="button outline" href="#assortment">Что посмотреть</a></div>
     </div>
-    <p class="image-note">Иллюстрация интерьера</p>
+    <div class="hero-controls">
+      <p class="image-note">Примеры дверей</p>
+      <button class="hero-toggle" type="button" hidden>Остановить смену фото</button>
+    </div>
   </section>
   <section class="assortment shell" id="assortment" aria-labelledby="range">
     <h2 id="range">Что посмотреть в магазине</h2>
@@ -26,6 +37,14 @@
       <article class="category"><div class="material entrance" aria-hidden="true"><i></i></div><h3>Входные двери</h3><p>Сравните отделку снаружи и изнутри. При выборе обратите внимание на замки, уплотнители и шумоизоляцию.</p></article>
       <article class="category"><div class="material interior" aria-hidden="true"><i></i></div><h3>Межкомнатные двери</h3><p>Посмотрите глухие и остеклённые варианты. Оттенок полотна удобнее подбирать по образцу пола или стены.</p></article>
       <article class="category"><div class="material fittings" aria-hidden="true"><i></i></div><h3>Фурнитура</h3><p>Ручки, петли и защёлки. Уточните, что входит в комплект выбранной двери и какие детали понадобятся отдельно.</p></article>
+    </div>
+  </section>
+  <section class="shop-reasons shell" aria-labelledby="shop-reasons-title">
+    <h2 id="shop-reasons-title">Почему стоит зайти в ДВЕРИON</h2>
+    <div class="card-set">
+      <article class="category detail"><span class="detail-mark" aria-hidden="true"></span><h3>Сравнить двери вживую</h3><p>В магазине можно оценить оттенок, фактуру и отделку полотна. Возьмите с собой образец пола или фото комнаты, чтобы сверить цвета на месте.</p></article>
+      <article class="category detail"><span class="detail-mark" aria-hidden="true"></span><h3>Подобрать дверь и фурнитуру</h3><p>В одном магазине можно сравнить входные и межкомнатные двери, подобрать ручки и петли и уточнить, какие детали входят в комплект.</p></article>
+      <article class="category detail"><span class="detail-mark" aria-hidden="true"></span><h3>Узнать о наличии заранее</h3><p>Назовите нужную модель по телефону и уточните, можно ли посмотреть её в павильоне 4.</p><a class="text-link" href="tel:+79532330033">Позвонить в магазин</a></article>
     </div>
   </section>
   <div class="shell">
@@ -40,6 +59,11 @@
     </div>
     <div class="visit-action"><a class="button primary" href="https://yandex.ru/maps/?text=%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%B0%20%D0%9F%D0%BE%D0%B7%D0%B5%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2092%2C%20%D0%BF%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BE%D0%BD%204" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a><p>Перед визитом можно позвонить и уточнить наличие интересующей модели.</p></div>
   </section>
+  <details class="shell photo-credits">
+    <summary>Авторы фотографий</summary>
+    <p>Фото с Unsplash показывают примеры дверей и интерьеров. Наличие конкретных моделей уточняйте в магазине.</p>
+    <ul><li><a href="https://unsplash.com/photos/black-wooden-door-owcDPfTtz4o">Siora Photography</a></li><li><a href="https://unsplash.com/photos/a-white-hallway-with-a-black-door-and-a-wooden-floor-HkI41upLPPc">Alex Tyson</a></li><li><a href="https://unsplash.com/photos/a-hallway-with-a-door-Cwnihw0wd3U">Sophia Martinez</a></li><li><a href="https://unsplash.com/photos/a-wooden-door-with-decorative-architectural-details-r8opbqj3CUA">m louise</a></li><li><a href="https://unsplash.com/photos/a-cozy-entryway-with-wooden-stairs-and-a-glass-door-NfyeP5Bcvd8">Clay Banks</a></li></ul>
+  </details>
 </main>
 <footer class="footer"><div class="shell footer-row"><a href="./" aria-label="ДВЕРИON, главная"><span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>ДВЕРИ<b>ON</b></span></a><span>Псков · Леона Поземского, 92 · павильон 4</span><a href="suppliers.html">Поставщики</a></div></footer>
 </body>
